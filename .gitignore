@@ -1,2 +1,7 @@
 # Contains phone number and job-specific CVs; not used by the site
 CV/
+
+# Older versions, kept locally only
+/full-version/
+/simple-version/
+/professional-version/
