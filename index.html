@@ -9,61 +9,245 @@
 <meta property="og:description" content="AI developer in Darmstadt. Retrieval systems, language models and web applications.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3fd1'/%3E%3Cpath d='M8 25V7h4.500l7 10V7H24v18h-4.500l-7-10v10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <canvas id="scene" aria-hidden="true"></canvas>
   <nav aria-label="Main">
-    <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
   <h1 id="name"><span>Naresh Prabhu</span></h1>
   <div class="intro">
     <p class="lead">AI developer building language systems that cite their sources.</p>
     <div>
-      <p>M.Sc. student in AI and Machine Learning at TU Darmstadt, with three years of software engineering at Accenture. Available full time from late April 2027.</p>
-      <a class="btn" href="mailto:nareshprabhu13@gmail.com">Email me</a>
+      <p>M.Sc. student in AI and Machine Learning at TU Darmstadt, with three years of software engineering at Accenture.</p>
+      <p class="acts"><a class="btn" href="mailto:nareshprabhu13@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/nareshprabhu/">LinkedIn</a></p>
     </div>
   </div>
 </header>
 
 <main>
-  <section id="projects">
-    <h2>Projects</h2>
-    <ul>
-      <li><h3>Contract review assistant</h3><p>Checks contracts against their supporting documents and traces every finding to its source. Built at HEAT.</p><p class="by">Python, pgvector, Claude API</p></li>
-      <li><h3>HEAT timesheets</h3><p>Timesheet and leave app for 150+ users, with AI agents that suggest entries.</p><p class="by">React, Node.js, Supabase</p></li>
-      <li><h3>Calibrated LLM agent</h3><p>Designed to hand a task to a human when its confidence is low.</p><p class="by">Python<br>In development</p></li>
-      <li><h3><a href="https://github.com/NESH100/eu-ai-rag">EU AI Act assistant</a></h3><p>Answers from the regulation with page citations, and refuses what it does not cover.</p><p class="by">Python, ChromaDB, Gemini API<br>In development</p></li>
-      <li><h3>Match predictor</h3><p>Predicts football results from team form and head-to-head records.</p><p class="by">Python, XGBoost<br>In development</p></li>
-    </ul>
-  </section>
-
   <section id="experience">
     <h2>Experience</h2>
-    <ul>
-      <li><h3>HEAT International</h3><p>AI Developer, working student</p><p class="by">Mar 2026 to present</p></li>
-      <li><h3>Accenture</h3><p>Associate Software Engineer</p><p class="by">Aug 2020 to Oct 2023</p></li>
-      <li><h3>Transil</h3><p>Full Stack Development Intern, remote</p><p class="by">Jan to May 2020</p></li>
+    <ul class="pick">
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="w-heat">HEAT International</button></h3>
+          <p>AI Developer, working student</p>
+          <p class="by">Mar 2026 to present</p>
+        </div>
+        <div class="more" id="w-heat">
+          <p class="sum">Business automation at HEAT in Königstein im Taunus: three AI tools that colleagues use every week.</p>
+          <ul>
+            <li>Built a contract review assistant for the Acquisition team that checks contracts against their supporting documents.</li>
+            <li>Sole developer of the timesheet and leave app, from requirements to rollout, including its AI agents.</li>
+            <li>Led the move from Excel and Clockin to the app for 150+ users, working with HR, project managers and employees through demos and feedback sessions.</li>
+            <li>Built a meeting update assistant that extracts project progress and deadlines from weekly transcripts. Reviewed summaries have gone to management and Acquisition weekly since June 2026.</li>
+          </ul>
+          <p class="by">Python, React, Node.js, SQL, Supabase, Claude API, Power Automate</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="w-acc">Accenture</button></h3>
+          <p>Associate Software Engineer</p>
+          <p class="by">Aug 2020 to Oct 2023</p>
+        </div>
+        <div class="more" id="w-acc">
+          <p class="sum">Three years in an Agile team, building software for a US standardised testing organisation.</p>
+          <ul>
+            <li>Developed a work assignment platform that sends test responses to human raters, handling up to 40,000 raters a day at peak.</li>
+            <li>Extended the rater dashboard so raters could see their assigned responses, track how many they had scored, and view their quality and calibration results.</li>
+            <li>Added unit tests and refactored legacy code.</li>
+          </ul>
+          <p class="by">Java, Spring, SQL, AWS S3, AWS Lambda</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="w-tra">Transil</button></h3>
+          <p>Full Stack Development Intern, remote</p>
+          <p class="by">Jan to May 2020</p>
+        </div>
+        <div class="more" id="w-tra">
+          <p class="sum">Remote internship with a company in Germany during the final year of my bachelor’s degree.</p>
+          <ul>
+            <li>Built interactive web applications, working on both the front end and the back end.</li>
+          </ul>
+          <p class="by">React, JavaScript, Node.js</p>
+        </div>
+      </li>
     </ul>
   </section>
 
-  <section>
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="pick">
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-con">Contract review assistant</button></h3>
+          <p>Checks contracts against their supporting documents and traces every finding to its source. Built at HEAT.</p>
+          <p class="by">Python, pgvector, Claude API</p>
+        </div>
+        <div class="more" id="p-con">
+          <ul>
+            <li>Splits contracts and supporting files into passages, stores their embeddings in pgvector and finds the relevant ones by semantic search.</li>
+            <li>A language model writes the findings from the retrieved passages only, each linked to its source.</li>
+            <li>Evaluated before rollout on contracts with known issues, and through spot checks with a colleague from Acquisition.</li>
+            <li>Saves hours of reading per contract.</li>
+          </ul>
+          <p class="by">Python, Supabase, pgvector, Claude API</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-time">HEAT timesheets</button></h3>
+          <p>Timesheet and leave app for 150+ users, with AI agents that suggest entries.</p>
+          <p class="by">React, Node.js, Supabase</p>
+        </div>
+        <div class="more" id="p-time">
+          <ul>
+            <li>AI agents suggest time entries and descriptions from the project’s work package.</li>
+            <li>Row-level security, two-factor authentication and GDPR-compliant data handling.</li>
+            <li>Developed alone from requirements to rollout, then introduced through demos and feedback sessions.</li>
+          </ul>
+          <p class="by">React, Node.js, SQL, Supabase, PostgreSQL, Claude API</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-eu">EU AI Act assistant</button></h3>
+          <p>Answers from the regulation with page citations, and refuses what it does not cover.</p>
+          <p class="by">Python, ChromaDB, Gemini API<br>In development</p>
+        </div>
+        <div class="more" id="p-eu">
+          <ul>
+            <li>Page numbers are attached when the text is split and kept through retrieval, so each answer can cite its page.</li>
+            <li>Refuses questions the regulation does not cover, using a similarity cutoff set by comparing questions inside and outside its scope.</li>
+            <li>Written without an orchestration framework, so every step can be inspected.</li>
+          </ul>
+          <p class="by">Python, ChromaDB, Sentence Transformers, Gemini API</p>
+          <p><a href="https://github.com/NESH100/eu-ai-rag">View the code on GitHub</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-cal">Calibrated LLM agent</button></h3>
+          <p>Designed to hand a task to a human when its confidence is low.</p>
+          <p class="by">Python<br>In development</p>
+        </div>
+        <div class="more" id="p-cal">
+          <ul>
+            <li>Uses tool calling to work through documents step by step.</li>
+            <li>Designed so that its confidence is calibrated against test tasks, and the least certain cases go to a person.</li>
+            <li>Planned to log every decision for audit.</li>
+          </ul>
+          <p class="by">Python, Claude API</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-match">Match predictor</button></h3>
+          <p>Predicts football results from team form and head-to-head records.</p>
+          <p class="by">Python, XGBoost<br>In development</p>
+        </div>
+        <div class="more" id="p-match">
+          <ul>
+            <li>Loads and cleans historical match data for modelling.</li>
+            <li>Uses recent team form and head-to-head records as features.</li>
+            <li>Compares Random Forest and XGBoost classifiers with cross-validation.</li>
+          </ul>
+          <p class="by">Python, XGBoost, Matplotlib, PyTorch</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="education">
     <h2>Education</h2>
-    <ul>
-      <li><h3>TU Darmstadt</h3><p>M.Sc. Artificial Intelligence and Machine Learning</p><p class="by">Oct 2023 to present</p></li>
-      <li><h3>KLE Technological University</h3><p>B.E. Computer Science and Engineering</p><p class="by">Aug 2016 to May 2020</p></li>
+    <ul class="pick">
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="e-tud">TU Darmstadt</button></h3>
+          <p>M.Sc. Artificial Intelligence and Machine Learning</p>
+          <p class="by">Oct 2023 to present</p>
+        </div>
+        <div class="more" id="e-tud">
+          <p class="sum">Completed courses</p>
+          <div class="courses">
+            <div>
+              <h4>Foundations of AI</h4>
+              <ul>
+                <li>Probabilistic Graphical Models</li>
+                <li>Deep Learning: Architectures and Methods</li>
+                <li>Introduction to Artificial Intelligence</li>
+                <li>Introduction to Large Language Models</li>
+                <li>Causality for AI and Machine Learning</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Models and methods</h4>
+              <ul>
+                <li>Deep Learning for Natural Language Processing</li>
+                <li>Deep Generative Models</li>
+                <li>Data Mining and Machine Learning</li>
+                <li>Deep Learning for Medical Imaging</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Language and applications</h4>
+              <ul>
+                <li>Natural Language Processing and the Web</li>
+                <li>Ethics in Natural Language Processing</li>
+                <li>Text Analytics</li>
+                <li>Practical Course in Artificial Intelligence</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Data systems</h4>
+              <ul>
+                <li>Scalable Data Management Systems</li>
+                <li>Advanced Data Management Systems</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Languages</h4>
+              <ul>
+                <li>German Basic Course I</li>
+                <li>German Basic Course III/IV</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="e-kle">KLE Technological University</button></h3>
+          <p>B.E. Computer Science and Engineering</p>
+          <p class="by">Aug 2016 to May 2020</p>
+        </div>
+        <div class="more" id="e-kle">
+          <p class="sum">Four-year bachelor’s degree in computer science and engineering, completed in Hubli, India.</p>
+        </div>
+      </li>
     </ul>
   </section>
 
-  <section>
+  <section id="skills">
     <h2>Skills</h2>
     <dl>
       <div><dt>Programming</dt><dd>Python, Java, JavaScript, SQL</dd></div>
-      <div><dt>AI and ML</dt><dd>RAG, AI agents, tool calling, Claude API, XGBoost</dd></div>
-      <div><dt>Data and cloud</dt><dd>PostgreSQL, Supabase, pgvector, AWS, Docker</dd></div>
+      <div><dt>AI and LLMs</dt><dd>RAG, AI agents, tool calling, prompt engineering, embeddings, semantic search, LLM evaluation, Claude API, Gemini API</dd></div>
+      <div><dt>Machine learning</dt><dd>Deep learning, NLP, PyTorch, XGBoost, Random Forest, feature engineering, cross-validation</dd></div>
+      <div><dt>Web development</dt><dd>React, Node.js, Spring, REST APIs</dd></div>
+      <div><dt>Data and cloud</dt><dd>PostgreSQL, Supabase, pgvector, ChromaDB, data pipelines, AWS (S3, Lambda), Docker</dd></div>
+      <div><dt>Tools and practices</dt><dd>Git, CI/CD, unit testing, Power Automate, Agile teamwork</dd></div>
       <div><dt>Languages</dt><dd>English (C1), German (B1), Konkani (native), Kannada, Hindi</dd></div>
     </dl>
   </section>

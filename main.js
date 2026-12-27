@@ -128,6 +128,10 @@ function start() {
 }
 document.fonts.load('560 100px Anybody', NAME).then(f => f.length && start());
 
+/* Experience, projects and education: clicking a row opens or closes its details. */
+for (const b of document.querySelectorAll('.pick button')) b.onclick = () =>
+  b.setAttribute('aria-expanded', b.closest('.pick > li').classList.toggle('on'));
+
 const copy = document.getElementById('copy');
 copy.onclick = async () => {
   let ok = true;
