@@ -138,6 +138,22 @@
       </li>
       <li>
         <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-asp">Explainable shipment planner</button></h3>
+          <p>Plans shipments onto trucks and explains why a plan is impossible, or why a shipment is on its truck.</p>
+          <p class="by">Answer Set Programming, clingo</p>
+        </div>
+        <div class="more" id="p-asp">
+          <ul>
+            <li>Models routes, due days, hazardous goods and truck capacities in Answer Set Programming and finds the cheapest plan with clingo.</li>
+            <li>When no plan exists, shrinks the solver's unsatisfiable core to a minimal conflict, so every rule in the explanation matters.</li>
+            <li>Answers why-not questions, and re-plans in under a tenth of a second when a user fixes or rules out an assignment.</li>
+            <li>On the largest random test instances, a minimal conflict kept about 16 of the 183 rules in the raw core.</li>
+          </ul>
+          <p class="by">Python, clingo, pytest</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="p-cal">Calibrated LLM agent</button></h3>
           <p>Designed to hand a task to a human when its confidence is low.</p>
           <p class="by">Python<br>In development</p>
