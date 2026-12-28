@@ -31,15 +31,28 @@
   </nav>
   <h1 id="name"><span>Naresh Prabhu</span></h1>
   <div class="intro">
-    <p class="lead">AI developer building language systems that cite their sources.</p>
     <div>
-      <p>M.Sc. student in AI and Machine Learning at TU Darmstadt, with three years of software engineering at Accenture.</p>
-      <p class="acts"><a class="btn" href="mailto:nareshprabhu13@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/nareshprabhu/">LinkedIn</a></p>
+      <p class="role">AI Developer</p>
+      <p>Currently AI Developer (working student) at HEAT International and M.Sc. student in AI and Machine Learning at TU Darmstadt. Previously three years as a software engineer at Accenture.</p>
     </div>
+    <p class="acts"><a class="btn" href="mailto:nareshprabhu13@gmail.com">Email me</a><a class="btn line" href="https://www.linkedin.com/in/nareshprabhu/">LinkedIn</a></p>
   </div>
 </header>
 
 <main>
+  <section class="ask">
+    <h2><label for="question">Ask this page</label></h2>
+    <div>
+      <form id="ask"><input id="question" type="text" placeholder="What would you like to know?" autocomplete="off" maxlength="200"><button type="submit">Ask</button></form>
+      <p class="try"><button type="button">What have you built with RAG?</button><button type="button">Do you speak German?</button><button type="button">Do you know COBOL?</button></p>
+      <div id="answer" aria-live="polite" hidden>
+        <q></q>
+        <p class="none">Not found on this page, so I won’t guess. <a href="mailto:nareshprabhu13@gmail.com">Ask me directly</a></p>
+        <button type="button"></button>
+      </div>
+    </div>
+  </section>
+
   <section id="experience">
     <h2>Experience</h2>
     <ul class="pick">
@@ -99,10 +112,11 @@
       <li>
         <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="p-con">Contract review assistant</button></h3>
-          <p>Checks contracts against their supporting documents and traces every finding to its source. Built at HEAT.</p>
-          <p class="by">Python, pgvector, Claude API</p>
+          <p>Checks contracts and cites the source</p>
+          <p class="by">HEAT</p>
         </div>
         <div class="more" id="p-con">
+          <p class="sum">Checks contracts against their supporting documents and traces every finding to its source. Built at HEAT.</p>
           <ul>
             <li>Splits contracts and supporting files into passages, stores their embeddings in pgvector and finds the relevant ones by semantic search.</li>
             <li>A language model writes the findings from the retrieved passages only, each linked to its source.</li>
@@ -115,10 +129,11 @@
       <li>
         <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="p-time">HEAT timesheets</button></h3>
-          <p>Timesheet and leave app for 150+ users, with AI agents that suggest entries.</p>
-          <p class="by">React, Node.js, Supabase</p>
+          <p>Time and leave app for 150+ users</p>
+          <p class="by">HEAT</p>
         </div>
         <div class="more" id="p-time">
+          <p class="sum">Timesheet and leave app for 150+ users, with AI agents that suggest entries.</p>
           <ul>
             <li>AI agents suggest time entries and descriptions from the project’s work package.</li>
             <li>Row-level security, two-factor authentication and GDPR-compliant data handling.</li>
@@ -130,10 +145,11 @@
       <li>
         <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="p-asp">Explainable shipment planner</button></h3>
-          <p>Plans shipments onto trucks and explains why a plan is impossible, or why a shipment is on its truck.</p>
-          <p class="by">Answer Set Programming, clingo</p>
+          <p>Plans trucks and explains each decision</p>
+          <p class="by">Personal</p>
         </div>
         <div class="more" id="p-asp">
+          <p class="sum">Plans shipments onto trucks and explains why a plan is impossible, or why a shipment is on its truck.</p>
           <ul>
             <li>Models routes, due days, hazardous goods and truck capacities in Answer Set Programming and finds the cheapest plan with clingo.</li>
             <li>When no plan exists, shrinks the solver's unsatisfiable core to a minimal conflict, so every rule in the explanation matters.</li>
@@ -147,10 +163,11 @@
       <li>
         <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="p-eu">EU AI Act assistant</button></h3>
-          <p>Answers from the regulation with page citations, and refuses what it does not cover.</p>
-          <p class="by">Python, ChromaDB, Gemini API<br>In development</p>
+          <p>Answers with page citations</p>
+          <p class="by">Personal</p>
         </div>
         <div class="more" id="p-eu">
+          <p class="sum">Answers from the regulation with page citations, and refuses what it does not cover.</p>
           <ul>
             <li>Page numbers are attached when the text is split and kept through retrieval, so each answer can cite its page.</li>
             <li>Refuses questions the regulation does not cover, using a similarity cutoff set by comparing questions inside and outside its scope.</li>
@@ -163,31 +180,17 @@
       <li>
         <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="p-cal">Calibrated LLM agent</button></h3>
-          <p>Designed to hand a task to a human when its confidence is low.</p>
-          <p class="by">Python<br>In development</p>
+          <p>Asks a human when unsure</p>
+          <p class="by">Personal</p>
         </div>
         <div class="more" id="p-cal">
+          <p class="sum">Designed to hand a task to a human when its confidence is low.</p>
           <ul>
-            <li>Uses tool calling to work through documents step by step.</li>
+            <li>Designed to use tool calling to work through documents step by step.</li>
             <li>Designed so that its confidence is calibrated against test tasks, and the least certain cases go to a person.</li>
             <li>Planned to log every decision for audit.</li>
           </ul>
           <p class="by">Python, Claude API</p>
-        </div>
-      </li>
-      <li>
-        <div class="row">
-          <h3><button type="button" aria-expanded="false" aria-controls="p-match">Match predictor</button></h3>
-          <p>Predicts football results from team form and head-to-head records.</p>
-          <p class="by">Python, XGBoost<br>In development</p>
-        </div>
-        <div class="more" id="p-match">
-          <ul>
-            <li>Loads and cleans historical match data for modelling.</li>
-            <li>Uses recent team form and head-to-head records as features.</li>
-            <li>Compares Random Forest and XGBoost classifiers with cross-validation.</li>
-          </ul>
-          <p class="by">Python, XGBoost, Matplotlib, PyTorch</p>
         </div>
       </li>
     </ul>
@@ -199,11 +202,11 @@
       <li>
         <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="e-tud">TU Darmstadt</button></h3>
-          <p>M.Sc. Artificial Intelligence and Machine Learning</p>
+          <p>M.Sc. AI and Machine Learning</p>
           <p class="by">Oct 2023 to present</p>
         </div>
         <div class="more" id="e-tud">
-          <p class="sum">Completed courses</p>
+          <p class="sum">M.Sc. Artificial Intelligence and Machine Learning: completed courses</p>
           <div class="courses">
             <div>
               <h4>Foundations of AI</h4>
@@ -253,7 +256,7 @@
       <li>
         <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="e-kle">KLE Technological University</button></h3>
-          <p>B.E. Computer Science and Engineering</p>
+          <p>B.E. Computer Science</p>
           <p class="by">Aug 2016 to May 2020</p>
         </div>
         <div class="more" id="e-kle">
@@ -286,6 +289,7 @@
   </div>
 </footer>
 <script src="main.js"></script>
+<script src="ask.js"></script>
 <script src="scene.js"></script>
 </body>
 </html>
