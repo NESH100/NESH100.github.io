@@ -20,16 +20,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <canvas id="scene" aria-hidden="true"></canvas>
+<div class="bar">
   <nav aria-label="Main">
+    <a class="home" href="#top">Naresh Prabhu</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
-  <h1 id="name"><span>Naresh Prabhu</span></h1>
+</div>
+<header id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="title"><h1 id="name"><span>Naresh Prabhu</span></h1></div>
   <div class="intro">
     <div>
       <p class="role">AI Developer</p>
@@ -43,8 +46,8 @@
   <section class="ask">
     <h2><label for="question">Ask this page</label></h2>
     <div>
-      <form id="ask"><input id="question" type="text" placeholder="What would you like to know?" autocomplete="off" maxlength="200"><button type="submit">Ask</button></form>
-      <p class="try"><button type="button">What have you built with RAG?</button><button type="button">Do you speak German?</button><button type="button">Do you know COBOL?</button></p>
+      <form id="ask"><input id="question" type="text" placeholder="What would you like to know?" autocomplete="off" maxlength="200"><button id="clear" type="button" aria-label="Clear question and answer" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="submit">Ask</button></form>
+      <p class="try"><button type="button">What have you built with RAG?</button><button type="button">What did you do at Accenture?</button><button type="button">Do you have leadership experience?</button></p>
       <div id="answer" aria-live="polite" hidden>
         <q></q>
         <p class="none">Not found on this page, so I won’t guess. <a href="mailto:nareshprabhu13@gmail.com">Ask me directly</a></p>
@@ -162,6 +165,23 @@
       </li>
       <li>
         <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-cal">Calibrated LLM agent</button></h3>
+          <p>Asks a human when unsure</p>
+          <p class="by">Personal</p>
+        </div>
+        <div class="more" id="p-cal">
+          <p class="sum">Answers questions about EU public tenders, states how sure it is, and passes the least certain answers to a human.</p>
+          <ul>
+            <li>Reads and searches tender notices step by step through a hand-written tool loop.</li>
+            <li>Corrects the model’s stated confidence with Platt scaling, fitted on separate calibration tasks.</li>
+            <li>Has a test set of 300 questions whose answers come from the notices’ structured data.</li>
+            <li>Logs every step and keeps a review queue for the human.</li>
+          </ul>
+          <p class="by">Python, Claude API, pytest</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
           <h3><button type="button" aria-expanded="false" aria-controls="p-eu">EU AI Act assistant</button></h3>
           <p>Answers with page citations</p>
           <p class="by">Personal</p>
@@ -179,18 +199,49 @@
       </li>
       <li>
         <div class="row">
-          <h3><button type="button" aria-expanded="false" aria-controls="p-cal">Calibrated LLM agent</button></h3>
-          <p>Asks a human when unsure</p>
-          <p class="by">Personal</p>
+          <h3><button type="button" aria-expanded="false" aria-controls="p-sql">Text-to-SQL agent</button></h3>
+          <p>Answers questions from a database</p>
+          <p class="by">In development</p>
         </div>
-        <div class="more" id="p-cal">
-          <p class="sum">Designed to hand a task to a human when its confidence is low.</p>
+        <div class="more" id="p-sql">
+          <p class="sum">Turns an everyday question into SQL, checks it, runs it read-only and explains the result.</p>
           <ul>
-            <li>Designed to use tool calling to work through documents step by step.</li>
-            <li>Designed so that its confidence is calibrated against test tasks, and the least certain cases go to a person.</li>
-            <li>Planned to log every decision for audit.</li>
+            <li>Parses every query before it runs and allows only a single read statement.</li>
+            <li>Opens the database read-only, stops slow queries after three seconds and limits the rows returned.</li>
+            <li>Scores answers by comparing their rows with a hand-written reference query.</li>
           </ul>
-          <p class="by">Python, Claude API</p>
+          <p class="by">Python, SQLite, sqlglot, Gemini API, pytest</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-mcp">MCP notes and GitHub agent</button></h3>
+          <p>Gives AI assistants two tools</p>
+          <p class="by">In development</p>
+        </div>
+        <div class="more" id="p-mcp">
+          <p class="sum">An MCP server that searches markdown notes and reads files from public GitHub repositories, with an agent that uses it.</p>
+          <ul>
+            <li>Built on the Model Context Protocol, so other MCP clients can use the same server.</li>
+            <li>Both tools only read, and the agent stops after five steps.</li>
+            <li>The evaluation checks separately for the right tool and the right answer.</li>
+          </ul>
+          <p class="by">Python, MCP, Gemini API, pytest</p>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-route">LLM query router</button></h3>
+          <p>Picks a small or large model</p>
+          <p class="by">In development</p>
+        </div>
+        <div class="more" id="p-route">
+          <p class="sum">Sends easy questions to a small, fast model and hard ones to a large model.</p>
+          <ul>
+            <li>Sends unclear cases to the large model, which is the safer mistake.</li>
+            <li>Compares the router with always using one model, on accuracy, response time and share of large-model calls.</li>
+          </ul>
+          <p class="by">Python, Gemini API, pytest</p>
         </div>
       </li>
     </ul>
@@ -269,12 +320,12 @@
   <section id="skills">
     <h2>Skills</h2>
     <dl>
-      <div><dt>Programming</dt><dd>Python, Java, JavaScript, SQL</dd></div>
-      <div><dt>AI and LLMs</dt><dd>RAG, AI agents, tool calling, prompt engineering, embeddings, semantic search, LLM evaluation, Claude API, Gemini API</dd></div>
+      <div><dt>Programming</dt><dd>Python, Java, JavaScript, SQL, Answer Set Programming</dd></div>
+      <div><dt>AI and LLMs</dt><dd>RAG, AI agents, tool calling, MCP, prompt engineering, embeddings, semantic search, LLM evaluation, Claude API, Gemini API</dd></div>
       <div><dt>Machine learning</dt><dd>Deep learning, NLP, PyTorch, XGBoost, Random Forest, feature engineering, cross-validation</dd></div>
       <div><dt>Web development</dt><dd>React, Node.js, Spring, REST APIs</dd></div>
       <div><dt>Data and cloud</dt><dd>PostgreSQL, Supabase, pgvector, ChromaDB, data pipelines, AWS (S3, Lambda), Docker</dd></div>
-      <div><dt>Tools and practices</dt><dd>Git, CI/CD, unit testing, Power Automate, Agile teamwork</dd></div>
+      <div><dt>Tools and practices</dt><dd>Git, CI/CD, pytest, unit testing, Power Automate, Agile teamwork</dd></div>
       <div><dt>Languages</dt><dd>English (C1), German (B1), Konkani (native), Kannada, Hindi</dd></div>
     </dl>
   </section>

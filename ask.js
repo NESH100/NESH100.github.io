@@ -5,7 +5,7 @@
 const CUTOFF = .55;
 const IGNORE = new Set(('a an and any anything are at be been can could did do does done ever for from give had has have he her him his how i in is it its ' +
   'know me my naresh of on or prabhu she so tell than that the their them there they this to us was we were what when where which who why will with would you your ' +
-  'about best interesting like main many most recent course handle platform platforms system systems take taken took experience experienced familiar good job kind project projects skill skills some thing things tool tools use used using work worked working build built').split(' '));
+  'about write best interesting like main many most recent course handle platform platforms system systems take taken took experience experienced familiar good job kind project projects skill skills some thing things tool tools use used using work worked working build built').split(' '));
 /* Words visitors use, and the words this page uses. */
 const ALSO = {
   rag: 'embeddings retrieval semantic', retrieval: 'embeddings semantic', cloud: 'aws', amazon: 'aws', frontend: 'react', backend: 'node', database: 'postgresql sql', databases: 'postgresql sql',
@@ -64,9 +64,19 @@ function find(question) {
 }
 
 const form = document.getElementById('ask'), box = form.querySelector('input'), out = document.getElementById('answer');
+const clear = document.getElementById('clear');
 const quote = out.querySelector('q'), none = out.querySelector('.none'), source = out.querySelector('button');
 let hit = null;
+const unmark = () => { for (const e of document.querySelectorAll('.cited')) e.classList.remove('cited'); };
+function reset() {
+  box.value = '';
+  hit = null;
+  out.hidden = clear.hidden = true;
+  unmark();
+  box.focus();
+}
 function answer() {
+  clear.hidden = !box.value;
   if (!box.value.trim()) return;
   hit = find(box.value);
   out.hidden = false;
@@ -75,10 +85,13 @@ function answer() {
   quote.textContent = hit ? hit.text : '';
   source.textContent = hit ? `Source: ${hit.name}` : '';
 }
+box.addEventListener('input', () => clear.hidden = !box.value && out.hidden);
+box.addEventListener('keydown', e => { if (e.key === 'Escape') reset(); });
+clear.onclick = reset;
 form.addEventListener('submit', e => { e.preventDefault(); answer(); });
 for (const b of document.querySelectorAll('.try button')) b.onclick = () => { box.value = b.textContent; answer(); };
 source.onclick = () => {
-  for (const e of document.querySelectorAll('.cited')) e.classList.remove('cited');
+  unmark();
   const b = hit.el.closest('.more') && hit.el.closest('.pick > li').querySelector('button');
   if (b && b.getAttribute('aria-expanded') === 'false') b.click();
   hit.el.classList.add('cited');
