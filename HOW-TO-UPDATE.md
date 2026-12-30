@@ -19,6 +19,7 @@ leave everything inside `< >` as it is.
 | Location and contact links | `index.html` | `id="contact"` |
 | Text shown by Google and in shared links | `index.html` | `name="description"` and `og:description` |
 | Email address | `index.html` and `main.js` | `gmail.com` (change every match in both files) |
+| CV behind "Download CV" | `files/Naresh_Prabhu_CV.pdf` | replace the file, keep the same name |
 | Colours | `style.css` | `:root` (first lines) |
 | Picture shown when the link is shared | `images/preview.png` | replace the file, 1200 x 630 pixels |
 
@@ -74,6 +75,15 @@ you change a project, click the suggested questions once to check the answers.
 
 `git add .` includes every changed file, and everything pushed is public. Keep
 private files in `CV/`, which is never uploaded.
+
+## Update your CV
+
+1. Edit `CV/Naresh_Prabhu_CV_Europe.docx` in Word and save it as a PDF.
+2. Copy the PDF to `files/` and name it exactly `Naresh_Prabhu_CV.pdf`.
+3. Publish as above. The button needs no change.
+
+The PDF is public and old versions stay in the GitHub history, so leave out your
+phone number, home address and date of birth.
 
 ## Undo a mistake
 

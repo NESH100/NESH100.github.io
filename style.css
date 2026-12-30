@@ -126,3 +126,4 @@ footer :focus-visible{outline-color:#fff}
 @media(max-width:777px){#name{height:46vw}#name>span:first-child:not(.sr){font-size:19vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media print{.js section.ask{display:none}.js .more{display:grid}footer{background:none;color:var(--ink)}.bar,.btn,.links button{display:none}}
+@media(max-width:380px){nav{gap:8px;font-size:14px}}
