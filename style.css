@@ -31,7 +31,8 @@ nav .home{margin-right:auto;font-weight:600}
 .l{position:absolute;left:0;top:0;line-height:1;white-space:pre;transform-origin:0 0;font-kerning:none}
 .probe{position:absolute;visibility:hidden;left:0;top:0;white-space:pre;font:100px/1 Anybody;font-kerning:none}
 .intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px clamp(32px,6vw,96px);margin-block:clamp(28px,4.5vh,48px) clamp(36px,6vh,64px)}
-.intro>div{flex:1 1 300px}.intro>div p:last-child{max-width:36em}
+.intro>div{flex:1 1 300px}.intro>div p:last-child{max-width:36em;hyphens:none}
+@media(min-width:781px){.intro>div p:last-child{text-align:justify}}
 .role{margin-bottom:8px;font-size:clamp(24px,2.4vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
 .btn{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:0 24px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border-radius:4px;transition:background .2s}
 .btn:hover{background:#3a5cf0}
