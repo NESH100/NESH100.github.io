@@ -33,6 +33,7 @@ for (const item of document.querySelectorAll('.pick > li')) {
 for (const d of document.querySelectorAll('#skills dl > div')) add(d, 'Skills', .85, `${d.children[0].textContent}: ${d.children[1].textContent}`);
 add(document.querySelector('.mail'), 'Contact', 1);
 add(document.querySelector('#contact p'), 'Contact', 1);
+for (const a of document.querySelectorAll('#contact .links a')) add(a, 'Contact', 1.01, `${a.textContent}: ${a.href.replace(/^https:\/\/(www\.)?|\/$/g, '')}`);
 
 const count = {};
 for (const p of passages) for (const w of new Set([...p.own, ...p.title])) count[w] = (count[w] || 0) + 1;
