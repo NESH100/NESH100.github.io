@@ -12,7 +12,7 @@ const ALSO = {
   study: 'm.sc b.e', studied: 'm.sc b.e', degree: 'm.sc b.e', education: 'm.sc b.e', university: 'm.sc b.e', master: 'm.sc', masters: 'm.sc',
   live: 'based', living: 'based', located: 'based', location: 'based', move: 'relocating', relocate: 'relocating', contact: 'gmail', email: 'gmail', reach: 'gmail', hire: 'gmail',
   speak: 'english', language: 'english programming', languages: 'english programming', lead: 'led', leadership: 'led', llm: 'rag claude', llms: 'rag claude', ml: 'machine',
-  courses: 'foundations', shipped: 'rollout', production: 'rollout', current: 'present', currently: 'present', logistics: 'shipments', security: 'row-level', privacy: 'gdpr-compliant', gdpr: 'gdpr-compliant'
+  courses: 'foundations', shipped: 'rollout', production: 'rollout', current: 'present', currently: 'present', logistics: 'shipments', evaluate: 'evaluation', evaluated: 'evaluation', security: 'row-level', privacy: 'gdpr-compliant', gdpr: 'gdpr-compliant'
 };
 /* Words that mean something else on this page, so only the replacement counts. */
 const INSTEAD = { test: 'pytest unit', testing: 'pytest unit', scale: '40,000', biggest: '40,000', largest: '40,000', bachelor: 'b.e', bachelors: 'b.e', manager: '-' };
